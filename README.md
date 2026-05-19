@@ -52,6 +52,14 @@ This MCP server provides comprehensive access to UiPath Orchestrator, enabling A
 ### 📅 Schedule Management
 - List all triggers and schedules
 - **Enable/Disable Schedules**: Control automation timing
+- **Create Schedules**: Define new cron-based triggers with Quartz expressions
+
+### 🗄️ Storage Bucket Management
+- List all storage buckets in a folder
+- **Browse Files**: List files inside buckets with optional recursive traversal
+- **Download Links**: Generate temporary signed URLs for files
+- **Read Files**: Read file content directly into memory without local persistence
+- **Delete Files**: Remove files from storage buckets
 
 ### 🖥️ Machine Management
 - List registered machines
@@ -145,8 +153,11 @@ If you prefer manual token management:
 ### Running the Server
 
 ```bash
-# Using the installed command
+# Using the installed command (stdio transport)
 orchestrator-mcp
+
+# SSE transport (HTTP server on port 3000)
+orchestrator-mcp-sse
 
 # Or directly with Python
 python -m orchestrator_mcp.server
@@ -157,6 +168,8 @@ python -m orchestrator_mcp.server
 ### Cursor IDE
 
 Add to your Cursor MCP settings (`.cursor/mcp.json`):
+
+**Option A — stdio transport (recommended for local use)**:
 
 ```json
 {
@@ -171,6 +184,24 @@ Add to your Cursor MCP settings (`.cursor/mcp.json`):
         "ORCHESTRATOR_PASSWORD": "your_password",
         "ORCHESTRATOR_TENANT": "your_folder_name"
       }
+    }
+  }
+}
+```
+
+**Option B — SSE transport (for multi-user or remote deployments)**:
+
+Start the SSE server first:
+```bash
+orchestrator-mcp-sse  # listens on http://localhost:3000/sse
+```
+
+Then point your MCP client at the SSE endpoint:
+```json
+{
+  "mcpServers": {
+    "orchestrator": {
+      "url": "http://localhost:3000/sse"
     }
   }
 }
@@ -254,6 +285,17 @@ Add to your Cursor MCP settings (`.cursor/mcp.json`):
 | `list_schedules` | List all schedules/triggers |
 | `enable_schedule` | Enable a schedule |
 | `disable_schedule` | Disable a schedule |
+| `create_schedule` | Create a new schedule with a Quartz cron expression |
+
+### Storage Buckets
+
+| Tool | Description |
+|------|-------------|
+| `list_storage_buckets` | List all storage buckets in a folder |
+| `list_bucket_files` | List files in a bucket (supports path prefix & recursive) |
+| `get_bucket_file_url` | Get a temporary signed download URL for a file |
+| `read_bucket_file` | Read a file's content directly into memory |
+| `delete_bucket_file` | Delete a file from a storage bucket |
 
 ### Machines & Folders
 
@@ -311,8 +353,9 @@ rpaorch-mcp-server/
 │       ├── auth.py          # Token management & authentication
 │       ├── client.py        # Orchestrator API client
 │       ├── models.py        # Pydantic data models
-│       └── server.py        # MCP server implementation
+│       └── server.py        # MCP server implementation (stdio + SSE)
 ├── pyproject.toml           # Project configuration
+├── mcp-config.json          # MCP SSE client config example
 ├── requirements.txt         # Dependencies
 ├── env.example              # Environment template
 └── README.md               # This file

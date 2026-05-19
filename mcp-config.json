@@ -2,13 +2,7 @@
   "$schema": "https://modelcontextprotocol.io/schemas/mcp-config.json",
   "mcpServers": {
     "orchestrator": {
-      "command": "python",
-      "args": ["-m", "orchestrator_mcp.server"],
-      "cwd": "/path/to/orchestrator-mcp-server",
-      "env": {
-        "ORCHESTRATOR_URL": "https://your-orchestrator-url",
-        "ORCHESTRATOR_TOKEN": "${ORCHESTRATOR_TOKEN}"
-      }
+      "url": "http://localhost:3000/sse"
     }
   }
 }
