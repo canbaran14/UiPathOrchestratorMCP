@@ -308,37 +308,44 @@ Then point your MCP client at the SSE endpoint:
 
 ### 1. Morning Health Check
 ```
-"Orchestrator'ın durumunu kontrol et ve son 24 saatteki hatalı job'ları listele"
+🇹🇷 "Orchestrator'ın durumunu kontrol et ve son 24 saatteki hatalı job'ları listele"
+🇬🇧 "Check Orchestrator status and list faulted jobs from the last 24 hours"
 ```
 
 ### 2. Start a Process with Arguments
 ```
-"InvoiceProcessor sürecini başlat, InvoiceNumber=INV-2024-001 ve Priority=High argumentleri ile"
+🇹🇷 "InvoiceProcessor sürecini başlat, InvoiceNumber=INV-2024-001 ve Priority=High argumentleri ile"
+🇬🇧 "Start the InvoiceProcessor process with arguments InvoiceNumber=INV-2024-001 and Priority=High"
 ```
 
 ### 3. Queue Item Management
 ```
-"PaymentQueue kuyruğuna yeni bir item ekle: CustomerID=12345, Amount=150.00, Currency=TRY"
+🇹🇷 "PaymentQueue kuyruğuna yeni bir item ekle: CustomerID=12345, Amount=150.00, Currency=TRY"
+🇬🇧 "Add a new item to PaymentQueue: CustomerID=12345, Amount=150.00, Currency=TRY"
 ```
 
 ### 4. Troubleshoot Failed Jobs
 ```
-"Son başarısız job'un loglarını getir ve hata nedenini analiz et"
+🇹🇷 "Son başarısız job'un loglarını getir ve hata nedenini analiz et"
+🇬🇧 "Get logs from the last faulted job and analyze the root cause of the error"
 ```
 
 ### 5. Batch Queue Operations
 ```
-"Excel'deki müşteri listesini PaymentQueue'ya toplu olarak ekle"
+🇹🇷 "Excel'deki müşteri listesini PaymentQueue'ya toplu olarak ekle"
+🇬🇧 "Bulk-add the customer list from Excel into PaymentQueue"
 ```
 
 ### 6. Asset Management
 ```
-"MaxRetryCount asset değerini 5'e güncelle"
+🇹🇷 "MaxRetryCount asset değerini 5'e güncelle"
+🇬🇧 "Update the MaxRetryCount asset value to 5"
 ```
 
 ### 7. Schedule Control
 ```
-"DailyReport schedule'ını devre dışı bırak"
+🇹🇷 "DailyReport schedule'ını devre dışı bırak"
+🇬🇧 "Disable the DailyReport schedule"
 ```
 
 ## 🛠️ Development
