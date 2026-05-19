@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
-    { name = "Can Baran Morkoç" }
+    { name = "Can Baran Morkoç", email = "morkoccanbaran@gmail.com" }
 ]
 keywords = ["mcp", "uipath", "orchestrator", "rpa", "automation", "ai-agent"]
 classifiers = [
